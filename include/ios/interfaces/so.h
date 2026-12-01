@@ -84,12 +84,18 @@ enum so_request {
   SO_REQUEST_CLEANUP              = 27,   // Closes every socket and stops the stack
   SO_REQUEST_GET_INTERFACE_OPTION = 28,   // Reads an interface option on level 0xfffe, over ioctlv
   SO_REQUEST_SET_INTERFACE_OPTION = 29,   // Writes an interface option on level 0xfffe, over ioctlv
-  SO_REQUEST_SET_INTERFACE        = 30,   // Selects the interface, 1 for wireless and any other value wired
+  SO_REQUEST_SET_INTERFACE        = 30,   // Selects the interface, an enum so_interface
   SO_REQUEST_STARTUP              = 31,   // Brings the interface up without starting the stack
   SO_REQUEST_ICMP_SOCKET          = 0x30, // Opens an ICMP socket of the family, returns its slot
   SO_REQUEST_ICMP_PING            = 0x31, // Pings with a struct so_icmp_ping_input and the payload, over ioctlv
   SO_REQUEST_ICMP_CANCEL          = 0x32, // Ends the slot's ping with SO_EINTR
   SO_REQUEST_ICMP_CLOSE           = 0x33, // Closes the slot
+};
+
+// Interfaces SO_REQUEST_SET_INTERFACE selects
+enum so_interface {
+  SO_INTERFACE_WIRELESS = 1,
+  SO_INTERFACE_WIRED    = 2, // SO takes any value but SO_INTERFACE_WIRELESS as wired
 };
 
 // Requests a link driver sends on SO_BOTTOM_DEVICE, both ioctlv
